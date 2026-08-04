@@ -1,12 +1,11 @@
 
 import java.util.Scanner;
+import java.util.Set;
 
 public class Main {
 
     public static void main(String[] args) {
 
-
-        Analisa_msg analisador = new Analisa_msg();
         // Lê a mensagem
         Scanner input = new Scanner(System.in);
         StringBuilder mensagem = new StringBuilder();
@@ -24,12 +23,16 @@ public class Main {
             mensagem.append(linha).append("\n");
         }
         String texto = mensagem.toString().trim();
+        boolean temUrl = texto.toLowerCase().contains("http://")
+                || texto.toLowerCase().contains("https://")
+                || texto.toLowerCase().contains("www.");
+        int risco =  Analisa_msg.analisar(texto,temUrl);
 
-        int risco =  analisador.analisar(texto);
-
-
+        Set<String> termosEncontrados = Analisa_msg.getTermosEncontrados();
+        int bonus = Analisa_combinacoes.analisar(termosEncontrados,temUrl);
+        risco += bonus;
         Grau_risco.grau(risco);
 
-        input.close();
+       input.close();
     }
 }
