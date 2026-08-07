@@ -20,8 +20,7 @@
             }
 
             // Combinação: "informe sua senha" + URL
-            if (encontrados.contains("informe sua senha") && temUrl)  {
-
+            if (encontrados.contains("informe sua senha") && temUrl || encontrados.contains("seus dados") && temUrl)  {
                 bonus += 7;
             }
             System.out.println(encontrados);

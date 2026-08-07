@@ -5,9 +5,7 @@ public class regras_lista {
     public  ArrayList<Regra> lista() {
         ArrayList<Regra> regras = new ArrayList<>();
 
-        regras.add(new Regra("pix", 2));
-        regras.add(new Regra("urgente", 3));
-        regras.add(new Regra("clique aqui", 5));
+
 
         // Urgência
         regras.add(new Regra("urgente", 2));
@@ -76,6 +74,16 @@ public class regras_lista {
         regras.add(new Regra("benefício liberado", 3));
         regras.add(new Regra("prêmio disponível", 3));
         regras.add(new Regra("oferta exclusiva", 2));
+
+        // Categoria 5 - Autoridade
+        regras.add(new Regra("Banco do Brasil", 2));
+        regras.add(new Regra("Caixa", 2));
+        regras.add(new Regra("Nubank", 2));
+        regras.add(new Regra("Receita Federal", 2));
+        regras.add(new Regra("Correios", 2));
+        regras.add(new Regra("Gov.br", 2));
+        regras.add(new Regra("Detran", 2));
+        regras.add(new Regra("Serasa", 2));
 
         return regras;
     }

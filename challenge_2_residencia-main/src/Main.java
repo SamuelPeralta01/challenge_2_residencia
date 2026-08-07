@@ -23,9 +23,11 @@ public class Main {
             mensagem.append(linha).append("\n");
         }
         String texto = mensagem.toString().trim();
+
         boolean temUrl = texto.toLowerCase().contains("http://")
                 || texto.toLowerCase().contains("https://")
                 || texto.toLowerCase().contains("www.");
+
         int risco =  Analisa_msg.analisar(texto,temUrl);
 
         Set<String> termosEncontrados = Analisa_msg.getTermosEncontrados();
@@ -33,6 +35,6 @@ public class Main {
         risco += bonus;
         Grau_risco.grau(risco);
 
-       input.close();
+
     }
 }
